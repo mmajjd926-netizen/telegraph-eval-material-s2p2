@@ -6,6 +6,8 @@ Preference pairs for the Telegraph evaluation pool. Each row has a question, a r
 The idea is simple: **the reference should still be right next month.** Rows ask about a closed period, a mined block, a published record or a finished game, not about "now".
 Anyone can check a reference against the source URL stored with the row.
 
+**Demo:** [demo.mp4](demo.mp4) (under 3 minutes, narrated) and its [transcript](demo-transcript.md). To repeat the calculation it shows: `python3 check.py 900000`.
+
 ## Inventory
 
 Counts are rows uploaded so far, not rows accepted. The live state of every row is public:
