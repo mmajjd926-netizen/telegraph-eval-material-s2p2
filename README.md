@@ -42,8 +42,8 @@ Counts are rows uploaded so far, not rows accepted. The live state of every row 
 
 ## What makes the worse answer worse
 
-The worse answer reads like the better one and fails on one thing that matters: last year's figure, a neighbouring interval, the wrong company's registration number, sats per TH instead of PH,
-a lapsed LEI read as a dissolved company, a same-name customer treated as a sanctions hit despite a different birth year, or maintenance counted as downtime.
+The worse answer reads like the better one and fails on one thing that matters: last year's figure, a neighbouring interval, the wrong company's registration number, a hashrate in the wrong unit,
+an LEI passed off as the national registration number, a same-name customer treated as a sanctions hit despite a different birth year, or maintenance counted as downtime.
 
 ## Checks before upload
 
