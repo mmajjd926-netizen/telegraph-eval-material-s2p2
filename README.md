@@ -10,30 +10,31 @@ Anyone can check a reference against the source URL stored with the row.
 
 ## Inventory
 
-Counts are rows uploaded so far, not rows accepted. The live state of every row is public:
-`https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x45342914DCc8C39Bc9499ca23D329150241296aD`
+State of the pool on 26 December 2026, 22:22 UTC. *Accepted* rows passed the network's material check and are the ones entered. *Held* rows wait for review and *rejected* rows failed; neither is claimed. The live state of every row is public:
+`https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x45342914DCc8C39Bc9499ca23D329150241296aD&limit=5000&offset=0` (three pages of 5,000)
 
-| Intent | Reference source | Licence or status | Rows uploaded |
-|---|---|---|---:|
-| `CORPORATE_REGISTRY_LOOKUP_GENERAL` | GLEIF LEI records | CC0 | 1,308 |
-| `CRYPTO_TRANSFER_VERIFY_GENERAL` | public JSON-RPC nodes: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Chain | chain data | 361 |
-| `CVE_LOOKUP_CVSS` | NIST NVD CVSS records with the CISA KEV catalogue | US public domain | 592 |
-| `FINANCIAL_DATA_GENERAL` | SEC EDGAR XBRL frames | US public domain | 288 |
-| `GAME_RESULT_GENERAL` | MLB Stats API and NHL API | factual results | 1,466 |
-| `GRID_POWER_PRICE_GENERAL` | energy-charts.info day-ahead prices | source terms per zone | 192 |
-| `INVOICE_LEDGER_RECONCILE_GENERAL` | computed cases, marked synthetic | own work | 871 |
-| `MACRO_ECONOMIC_INDICATOR_GENERAL` | World Bank WDI, SL.UEM.TOTL.ZS | CC BY 4.0 | 753 |
-| `MINING_HASHPRICE_VERIFY_GENERAL` | mempool.space block data | chain data | 592 |
-| `ONCHAIN_TX_LOOKUP_GENERAL` | public JSON-RPC nodes: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Chain | chain data | 410 |
-| `REGULATORY_FILING_MONITOR_GENERAL` | SEC EDGAR submissions | US public domain | 985 |
-| `SANCTIONS_SCREENING_MATCH_GENERAL` | OFAC SDN list | US public domain | 800 |
-| `SLA_COMPLIANCE_GENERAL` | computed cases, marked synthetic | own work | 355 |
-| `TVL_LOOKUP_GENERAL` | DefiLlama chain TVL | public API | 518 |
-| `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` | Ethereum beacon API | chain data | 716 |
-| `VULNERABILITY_TRIAGE_GENERAL` | NIST NVD CVSS records with the CISA KEV catalogue | US public domain | 832 |
-| `WAREHOUSE_INVENTORY_GENERAL` | computed cases, marked synthetic | own work | 246 |
-| `WEATHER_FORECAST_VERIFY_GENERAL` | Open-Meteo historical archive (ERA5), place names from GeoNames | CC BY 4.0 | 1,532 |
-| **Total** | | | **12,817** |
+| Intent | Reference source | Licence or status | Uploaded | Accepted | Held | Rejected |
+|---|---|---|---:|---:|---:|---:|
+| `CORPORATE_REGISTRY_LOOKUP_GENERAL` | GLEIF LEI records | CC0 | 1,308 | 779 | 529 | 0 |
+| `CRYPTO_TRANSFER_VERIFY_GENERAL` | public JSON-RPC nodes: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Chain | chain data | 361 | 183 | 178 | 0 |
+| `CVE_LOOKUP_CVSS` | NIST NVD CVSS records with the CISA KEV catalogue | US public domain | 592 | 164 | 377 | 51 |
+| `FINANCIAL_DATA_GENERAL` | SEC EDGAR XBRL frames | US public domain | 288 | 241 | 47 | 0 |
+| `GAME_RESULT_GENERAL` | MLB Stats API and NHL API | factual results | 1,466 | 979 | 405 | 82 |
+| `GRID_POWER_PRICE_GENERAL` | energy-charts.info day-ahead prices | source terms per zone | 192 | 109 | 63 | 20 |
+| `INVOICE_LEDGER_RECONCILE_GENERAL` | computed cases, marked synthetic | own work | 871 | 641 | 229 | 1 |
+| `MACRO_ECONOMIC_INDICATOR_GENERAL` | World Bank WDI, SL.UEM.TOTL.ZS | CC BY 4.0 | 753 | 471 | 127 | 155 |
+| `MINING_HASHPRICE_VERIFY_GENERAL` | mempool.space block data | chain data | 592 | 544 | 48 | 0 |
+| `ONCHAIN_TX_LOOKUP_GENERAL` | public JSON-RPC nodes: Ethereum, Base, Arbitrum One, OP Mainnet, Polygon, BNB Chain | chain data | 410 | 353 | 57 | 0 |
+| `REGULATORY_FILING_MONITOR_GENERAL` | SEC EDGAR submissions | US public domain | 985 | 823 | 160 | 2 |
+| `SANCTIONS_SCREENING_MATCH_GENERAL` | OFAC SDN list | US public domain | 1,008 | 612 | 388 | 8 |
+| `SLA_COMPLIANCE_GENERAL` | computed cases, marked synthetic | own work | 355 | 322 | 31 | 2 |
+| `TVL_LOOKUP_GENERAL` | DefiLlama chain TVL | public API | 518 | 120 | 398 | 0 |
+| `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` | Ethereum beacon API | chain data | 716 | 5 | 375 | 336 |
+| `VULNERABILITY_TRIAGE_GENERAL` | NIST NVD CVSS records with the CISA KEV catalogue | US public domain | 832 | 717 | 103 | 12 |
+| `WAREHOUSE_INVENTORY_GENERAL` | computed cases, marked synthetic | own work | 246 | 161 | 82 | 3 |
+| `WEATHER_FORECAST_VERIFY_GENERAL` | Open-Meteo historical archive (ERA5), place names from GeoNames | CC BY 4.0 | 1,532 | 1,469 | 53 | 10 |
+| Small pilots (7 intents) | mixed | mixed | 212 | 20 | 137 | 55 |
+| **Total** | | | **13,237** | **8,713** | **3,787** | **737** |
 
 ## How references are made
 
@@ -52,8 +53,42 @@ an LEI passed off as the national registration number, a same-name customer trea
 Length limits, no identical answers, no repeated prompt, and no two prompts in a batch above 0.70 to 0.80 word-trigram overlap. A small pilot goes up first for each intent, and the questions
 are rewritten when the material check holds them.
 
+## Reference re-check, 26 December 2026
+
+References were checked again with a separate script that does not share code with the generators. Computed cases were worked out again from the question text. Everything else was fetched again from the source, not read from the copy used on 22 December. Samples are random with a fixed seed and were drawn from all generated rows, whether accepted or held.
+
+| Material | Checked | Rows in set | Mismatches | Could not be fetched |
+|---|---:|---:|---:|---:|
+| Sanctions screening, against a fresh OFAC SDN file | 1,008 | 1,008 | 0 | 0 |
+| Vulnerability triage, order recomputed from the policy in the question | 800 | 800 | 0 | 0 |
+| Unemployment rates, against a fresh World Bank download | 708 | 713 | 0 | 5 |
+| Hashprice, recomputed | 560 | 560 | 0 | 0 |
+| Three-way matches, recomputed | 420 | 420 | 0 | 0 |
+| Invoice and ledger cases, recomputed | 405 | 405 | 17 | 0 |
+| SLA cases, recomputed | 309 | 309 | 0 | 0 |
+| Stock cases, recomputed | 200 | 200 | 0 | 0 |
+| Game results | 120 | 1,466 | 0 | 0 |
+| Company registry | 60 | 1,268 | 0 | 0 |
+| Weather | 60 | 1,500 | 0 | 0 |
+| Chain TVL | 60 | 518 | 1 | 0 |
+| Transaction lookups | 58 | 394 | 0 | 2 |
+| Stablecoin transfers | 56 | 313 | 0 | 4 |
+| SEC financial data | 25 | 288 | 0 | 0 |
+| SEC filing dates | 25 | 969 | 0 | 0 |
+| CVSS lookups | 7 | 560 | 0 | 0 |
+
+Not re-checked: day-ahead power prices (the source did not answer that evening) and validator state (only 5 rows accepted).
+
+**The 17 invoice mismatches are one cent each.** Net x VAT rate lands exactly on half a cent and the reference rounds it down, where ordinary commercial rounding goes up. The ledger entry and payments in those cases follow the same rounding, so under half-up rounding a case marked reconciled would be a cent short.
+
+**The TVL mismatch is a revision at the source.** DefiLlama now shows $141.1 million for Soneium on 25 June 2025; the row has $130.5 million. Other TVL rows can drift the same way.
+
+The script contains question wording, so it is available to reviewers privately, like the generators.
+
 ## Known limits
 
+- Rows within an intent share question templates. The entity, date, figures and case type change; the phrasing often does not.
+- Coverage is deep in about 18 intents, not wide across the catalogue.
 - Weather references are ERA5 reanalysis for the local day. A single station can differ by a degree or two, and the row says so.
 - In weather rows the forecast being checked is hypothetical; the observed values are real.
 - Early pilots had weaker wording. Some of those rows were held or rejected as off-intent, and they remain visible at the address above.
