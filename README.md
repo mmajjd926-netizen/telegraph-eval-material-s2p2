@@ -10,7 +10,7 @@ Anyone can check a reference against the source URL stored with the row.
 
 ## Inventory
 
-State of the pool on 26 December 2026, 22:22 UTC. *Accepted* rows passed the network's material check and are the ones entered. *Held* rows wait for review and *rejected* rows failed; neither is claimed. The live state of every row is public:
+State of the pool on 29 December 2026, 04:05 UTC. *Accepted* rows passed the network's material check and are the ones entered. *Held* rows wait for review and *rejected* rows failed; neither is claimed. The live state of every row is public:
 `https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x45342914DCc8C39Bc9499ca23D329150241296aD&limit=5000&offset=0` (three pages of 5,000)
 
 | Intent | Reference source | Licence or status | Uploaded | Accepted | Held | Rejected |
@@ -53,6 +53,28 @@ an LEI passed off as the national registration number, a same-name customer trea
 Length limits, no identical answers, no repeated prompt, and no two prompts in a batch above 0.70 to 0.80 word-trigram overlap. A small pilot goes up first for each intent, and the questions
 are rewritten when the material check holds them.
 
+## Second re-check, 29 December 2026
+
+**Power prices are now covered.** energy-charts.info, the source named in those rows, still did not answer, so all 192 rows were compared with SMARD, the German regulator's market data site, which the generator did not use. All 192 prices match to the cent, in all six bidding zones (DE-LU, AT, FR, NL, CH, CZ). The day's averages quoted next to the prices were not compared.
+
+The other sources were sampled again with a new random seed:
+
+| Material | Checked | Rows in set | Mismatches | Could not be fetched |
+|---|---:|---:|---:|---:|
+| Sanctions screening, against a fresh OFAC SDN file | 1,008 | 1,008 | 0 | 0 |
+| Day-ahead power prices, against SMARD | 192 | 192 | 0 | 0 |
+| Game results | 120 | 1,466 | 0 | 0 |
+| Company registry | 60 | 1,268 | 0 | 0 |
+| Weather | 60 | 1,500 | 0 | 0 |
+| SEC filing dates | 60 | 969 | 0 | 0 |
+| SEC financial data | 60 | 288 | 0 | 0 |
+| Chain TVL | 60 | 518 | 1 | 0 |
+| Transaction lookups | 59 | 394 | 0 | 1 |
+| Stablecoin transfers | 59 | 313 | 0 | 1 |
+| CVSS lookups | 15 | 560 | 0 | 0 |
+
+The TVL mismatch is again a revision at the source: DefiLlama now shows $120.7 million for Stellar on 24 July 2025, and the row has $123.7 million.
+
 ## Reference re-check, 26 December 2026
 
 References were checked again with a separate script that does not share code with the generators. Computed cases were worked out again from the question text. Everything else was fetched again from the source, not read from the copy used on 22 December. Samples are random with a fixed seed and were drawn from all generated rows, whether accepted or held.
@@ -77,7 +99,7 @@ References were checked again with a separate script that does not share code wi
 | SEC filing dates | 25 | 969 | 0 | 0 |
 | CVSS lookups | 7 | 560 | 0 | 0 |
 
-Not re-checked: day-ahead power prices (the source did not answer that evening) and validator state (only 5 rows accepted).
+Not re-checked that day: day-ahead power prices (the source did not answer; done on 29 December, below) and validator state (only 5 rows accepted).
 
 **The 17 invoice mismatches are one cent each.** Net x VAT rate lands exactly on half a cent and the reference rounds it down, where ordinary commercial rounding goes up. The ledger entry and payments in those cases follow the same rounding, so under half-up rounding a case marked reconciled would be a cent short.
 
