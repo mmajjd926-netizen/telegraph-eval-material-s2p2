@@ -10,7 +10,7 @@ Anyone can check a reference against the source URL stored with the row.
 
 ## Inventory
 
-State of the pool on 29 December 2026, 04:05 UTC. *Accepted* rows passed the network's material check and are the ones entered. *Held* rows wait for review and *rejected* rows failed; neither is claimed. The live state of every row is public:
+State of the pool on 30 December 2026, 21:36 UTC. *Accepted* rows passed the network's material check and are the ones entered. *Held* rows wait for review and *rejected* rows failed; neither is claimed. The live state of every row is public:
 `https://devnode.telegraphprotocol.com/api/evalpool/submissions/mine?submitter=0x45342914DCc8C39Bc9499ca23D329150241296aD&limit=5000&offset=0` (three pages of 5,000)
 
 | Intent | Reference source | Licence or status | Uploaded | Accepted | Held | Rejected |
@@ -52,6 +52,25 @@ an LEI passed off as the national registration number, a same-name customer trea
 
 Length limits, no identical answers, no repeated prompt, and no two prompts in a batch above 0.70 to 0.80 word-trigram overlap. A small pilot goes up first for each intent, and the questions
 are rewritten when the material check holds them.
+
+## Third re-check, 30 December 2026
+
+The samples below leave out every row that was sampled on 26 or 29 December, so these are new rows (sanctions and SEC financial rows were checked in full).
+
+| Material | Checked | Rows in set | Mismatches | Could not be fetched |
+|---|---:|---:|---:|---:|
+| Sanctions screening, against a fresh OFAC SDN file | 1,008 | 1,008 | 0 | 0 |
+| SEC financial data, all rows | 288 | 288 | 0 (4 with a gap at the cited link) | 0 |
+| Game results | 200 | 1,466 | 0 | 0 |
+| Company registry | 100 | 1,268 | 0 | 0 |
+| Weather | 100 | 1,500 | 0 | 0 |
+| SEC filing dates | 100 | 969 | 0 | 0 |
+| Chain TVL | 100 | 518 | 0 | 0 |
+| Stablecoin transfers | 94 | 313 | 0 | 6 |
+| Transaction lookups | 93 | 394 | 0 | 7 |
+| CVSS lookups | 30 | 560 | 0 | 0 |
+
+**Four SEC rows cite a link that does not list their period.** SEC's `companyconcept` endpoint, the source link in those rows, leaves out the fiscal year in question for Altus Power (long-term debt), Qorvo (research and development), Primech (revenues) and Equitable Financial Life Insurance Company of America (net income). SEC's `frames` endpoint shows all four with the same value and accession number. `companyfacts` also confirms the Qorvo and Primech values, but not the other two. The generator read `frames`, so for Altus Power and Equitable this is the same source again, not a second one. A reviewer who follows the cited link for these rows should use `frames` instead.
 
 ## Second re-check, 29 December 2026
 
